@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canine Compassion – Przewodnik Adopcji Stitcha i Przyjaciół</title>
+  <meta name="description" content="Poznaj Stitcha i znajdź wiernego przyjaciela na całe życie. Canine Compassion to nowoczesny przewodnik adopcji psów z intuicyjną aplikacją i kompleksowym wsparciem.">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Canine Compassion – Przewodnik Adopcji Psów">
+  <meta property="og:description" content="Poznaj Stitcha i znajdź wiernego psa do adopcji. Sprawdź nasz przewodnik adopcyjny krok po kroku.">
+  <meta property="og:image" content="stitch_hero.png">
+
+  <!-- Link do arkusza stylów -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Pasek nawigacyjny (Header) -->
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo" id="nav-logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" style="display:none;"/>
+          <!-- Paw icon path instead -->
+          <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" style="display:none;"/>
+          <path d="M4.5 9.5C3.67 9.5 3 10.17 3 11s.67 1.5 1.5 1.5S6 11.83 6 11s-.67-1.5-1.5-1.5zm3-3C6.67 6.5 6 7.17 6 8s.67 1.5 1.5 1.5S9 8.83 9 8s-.67-1.5-1.5-1.5zm9 0C15.67 6.5 15 7.17 15 8s.67 1.5 1.5 1.5S18 8.83 18 8s-.67-1.5-1.5-1.5zm3 3c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zM12 9c-2.21 0-4 1.79-4 4 0 2.5 3 6 4 7 1-1 4-4.5 4-7 0-2.21-1.79-4-4-4z"/>
+        </svg>
+        <span>Canine Compassion</span>
+      </a>
+      
+      <nav aria-label="Nawigacja główna">
+        <ul class="nav-links">
+          <li><a href="#" id="link-home">Start</a></li>
+          <li><a href="#poradnik" id="link-guide">Poradnik</a></li>
+          <li><a href="#galeria" id="link-gallery">Nasze Psy</a></li>
+          <li><a href="#adoptuj" id="link-adopt">Aplikuj</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-right">
+        <!-- Odtwarzacz muzyki z DESIGN.md (wizualizator i przycisk) -->
+        <div class="music-widget" id="header-music-widget">
+          <button class="music-btn" id="header-music-btn" aria-label="Włącz/Wyłącz muzykę w tle">
+            <svg viewBox="0 0 24 24" id="music-btn-icon">
+              <!-- Play icon path -->
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+          <canvas class="music-visualizer" id="visualizer" width="60" height="20"></canvas>
+          <span class="music-label" id="music-status-text">Muzyka Wyc.</span>
+        </div>
+        <a href="#adoptuj" class="btn btn-primary btn-sm" id="nav-cta-btn">Adoptuj psa</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sekcja Hero -->
+    <section class="container hero-section" id="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag label-sm">Twój przyjaciel czeka</span>
+          <h1 class="headline-xl hero-title">Znajdź wiernego przyjaciela na całe życie.</h1>
+          <p class="body-lg hero-description">
+            Adopcja psa to początek pięknej drogi pełnej miłości i wzajemnego zaufania. Przeprowadzimy Cię przez każdy krok tego procesu, dbając o to, byś Ty i Twój przyszły czworonożny członek rodziny idealnie do siebie pasowali. Poznaj Stitcha i innych wspaniałych podopiecznych.
+          </p>
+          <div class="hero-actions">
+            <a href="#galeria" class="btn btn-primary" id="hero-primary-cta">Poznaj psy do adopcji</a>
+            <a href="#poradnik" class="btn btn-secondary" id="hero-secondary-cta">Jak to działa</a>
+          </div>
+          
+          <!-- Banner powitalny z zapytaniem o muzykę (Autoplay workaround) -->
+          <div class="music-banner" id="welcome-music-banner">
+            <div class="music-banner-text">
+              <h4 class="music-banner-title">Czy chcesz włączyć muzykę w tle?</h4>
+              <p class="music-banner-desc">Uruchomi to delikatne, generowane na żywo akordy ambientowe, które pomogą Ci się zrelaksować.</p>
+            </div>
+            <div class="music-banner-btns">
+              <button class="btn btn-primary btn-sm" id="banner-music-yes">Tak, włącz muzykę</button>
+              <button class="btn btn-secondary btn-sm" id="banner-music-no">Nie, dziękuję</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-image-container">
+          <img class="hero-image" src="./stitch_hero.png" alt="Piękny, wesoły pies Stitch czekający na adopcję">
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja Poradnika (Interactive Guide) -->
+    <section class="guide-section" id="poradnik">
+      <div class="container">
+        <div class="section-header">
+          <span class="label-sm" style="color: var(--color-secondary); font-weight:700;">Wiedza przed adopcją</span>
+          <h2 class="headline-lg" style="margin-top: 8px;">Kroki do udanej adopcji</h2>
+          <p class="body-md">Przygotowanie się do przyjęcia nowego członka rodziny to klucz do szczęśliwego wspólnego życia.</p>
+        </div>
+        
+        <!-- Przyciski zakładek -->
+        <div class="guide-tabs">
+          <button class="tab-btn active" data-target="tab-panel-1" id="tab-btn-1">Przed adopcją</button>
+          <button class="tab-btn" data-target="tab-panel-2" id="tab-btn-2">Wybór odpowiedniego psa</button>
+          <button class="tab-btn" data-target="tab-panel-3" id="tab-btn-3">Pierwszy tydzień w domu</button>
+        </div>
+        
+        <!-- Panele zakładek -->
+        <div class="guide-content-wrapper">
+          
+          <!-- Panel 1 -->
+          <div class="guide-tab-panel active" id="tab-panel-1">
+            <div class="guide-panel-text">
+              <h3 class="headline-lg" style="font-size: 24px; margin-bottom: 12px;">Przygotuj swój dom na przybycie psa</h3>
+              <p class="body-md">Zanim pies przekroczy próg Twojego domu, upewnij się, że przestrzeń jest bezpieczna i w pełni przygotowana.</p>
+              <ul class="guide-list">
+                <li>Skompletuj wyprawkę (legowisko, smycz, obroża, miski na wodę i karmę)</li>
+                <li>Zabezpiecz niebezpieczne miejsca (luźne kable, toksyczne rośliny domowe)</li>
+                <li>Wybierz i skonsultuj się z polecanym weterynarzem w Twojej okolicy</li>
+                <li>Ustal z domownikami jasny podział obowiązków i stałe zasady</li>
+              </ul>
+            </div>
+            <img class="guide-panel-img" src="./dog_bella.png" alt="Przygotowanie wyprawki dla szczeniaka">
+          </div>
+          
+          <!-- Panel 2 -->
+          <div class="guide-tab-panel" id="tab-panel-2">
+            <div class="guide-panel-text">
+              <h3 class="headline-lg" style="font-size: 24px; margin-bottom: 12px;">Jak dopasować psa do swojego stylu życia</h3>
+              <p class="body-md">Wybór psa nie powinien opierać się wyłącznie na jego wyglądzie. Kluczowy jest jego charakter oraz poziom energii.</p>
+              <ul class="guide-list">
+                <li>Oceń swój poziom aktywności – czy szukasz towarzysza biegów, czy leniwych spacerów?</li>
+                <li>Weź pod uwagę przestrzeń mieszkalną oraz czas, jaki możesz poświęcić psu każdego dnia</li>
+                <li>Pomyśl o wieku psa – szczeniak wymaga nauki czystości, starszy pies jest bardziej stabilny</li>
+                <li>Skonsultuj swój wybór z naszymi behawiorystami podczas wizyty przedadopcyjnej</li>
+              </ul>
+            </div>
+            <img class="guide-panel-img" src="./dog_rocky.png" alt="Wybór odpowiedniego psa dla aktywnego opiekuna">
+          </div>
+          
+          <!-- Panel 3 -->
+          <div class="guide-tab-panel" id="tab-panel-3">
+            <div class="guide-panel-text">
+              <h3 class="headline-lg" style="font-size: 24px; margin-bottom: 12px;">Zadbaj o spokojną aklimatyzację</h3>
+              <p class="body-md">Pierwsze dni w nowym miejscu to dla psa czas ogromnego stresu. Daj mu czas na oswojenie się z nową sytuacją.</p>
+              <ul class="guide-list">
+                <li>Pozwól psu powoli i w jego własnym tempie obwąchać całe mieszkanie</li>
+                <li>Unikaj zapraszania gości przez pierwsze 3-4 dni, aby pies czuł się bezpiecznie</li>
+                <li>Wprowadź stałe godziny spacerów i karmienia, aby zbudować rutynę</li>
+                <li>Bądź cierpliwy – proces pełnej adaptacji psa może potrwać od kilku tygodni do miesięcy</li>
+              </ul>
+            </div>
+            <img class="guide-panel-img" src="./dog_luna.png" alt="Szczęśliwy pies aklimatyzujący się w nowym otoczeniu">
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja Galerii Psów do Adopcji -->
+    <section class="gallery-section" id="galeria">
+      <div class="container">
+        <div class="section-header">
+          <span class="label-sm" style="color: var(--color-secondary); font-weight:700;">Nasi podopieczni</span>
+          <h2 class="headline-lg" style="margin-top: 8px;">Poznaj pieski, które czekają na dom</h2>
+          <p class="body-md">Każdy z nich ma swoją historię i marzy o własnym człowieku. Kliknij kartę psa, aby poznać jego szczegóły.</p>
+        </div>
+        
+        <!-- Pasek filtrów z DESIGN.md -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filter-age">Wiek:</label>
+            <select class="filter-select" id="filter-age">
+              <option value="all">Wszystkie wieki</option>
+              <option value="szczeniak">Szczeniaki</option>
+              <option value="młody">Młode</option>
+              <option value="dorosły">Dorośli</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label for="filter-size">Wielkość:</label>
+            <select class="filter-select" id="filter-size">
+              <option value="all">Dowolna wielkość</option>
+              <option value="mały">Małe pieski</option>
+              <option value="średni">Średnie psy</option>
+              <option value="duży">Duże psy</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Siatka kart psów (Renders dynamically from app.js) -->
+        <div class="dogs-grid" id="dogs-grid">
+          <!-- Karty psów zostaną wstawione przez JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Wieloetapowy Formularz Aplikacyjny (Progressive Form) -->
+    <section class="form-section" id="adoptuj">
+      <div class="container">
+        <div class="section-header">
+          <span class="label-sm" style="color: var(--color-secondary); font-weight:700;">Zrób pierwszy krok</span>
+          <h2 class="headline-lg" style="margin-top: 8px;">Aplikacja o adopcję psa</h2>
+          <p class="body-md">Wypełnienie formularza jest niezobowiązujące i pomoże nam sprawdzić, czy wybrany piesek będzie pasował do Twojego stylu życia.</p>
+        </div>
+        
+        <div class="form-card">
+          <!-- Stepper postępu z DESIGN.md -->
+          <div class="stepper-container" aria-hidden="true">
+            <div class="stepper-line"></div>
+            <div class="stepper-progress-line" id="stepper-progress-line"></div>
+            
+            <div class="step-node active" id="step-node-1">
+              1
+              <span class="step-node-label">Dane</span>
+            </div>
+            <div class="step-node" id="step-node-2">
+              2
+              <span class="step-node-label">Dom</span>
+            </div>
+            <div class="step-node" id="step-node-3">
+              3
+              <span class="step-node-label">Match</span>
+            </div>
+          </div>
+          
+          <form id="adoption-form-element">
+            
+            <!-- Krok 1: Dane Kontaktowe -->
+            <div class="form-step active" id="step-1">
+              <h3 class="headline-lg" style="font-size: 20px; font-weight: 600;">Krok 1: Twoje dane kontaktowe</h3>
+              <div class="form-grid">
+                <div class="form-group form-col-full">
+                  <label for="form-name">Imię i nazwisko</label>
+                  <input class="form-input" type="text" id="form-name" placeholder="np. Jan Kowalski" required>
+                </div>
+                <div class="form-group">
+                  <label for="form-email">Adres e-mail</label>
+                  <input class="form-input" type="email" id="form-email" placeholder="np. jan.kowalski@example.pl" required>
+                </div>
+                <div class="form-group">
+                  <label for="form-phone">Numer telefonu</label>
+                  <input class="form-input" type="tel" id="form-phone" placeholder="np. +48 123 456 789" required>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Krok 2: Twój Dom i Styl Życia -->
+            <div class="form-step" id="step-2">
+              <h3 class="headline-lg" style="font-size: 20px; font-weight: 600;">Krok 2: Twój dom i styl życia</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="form-home-type">Gdzie mieszkasz?</label>
+                  <select class="form-input" id="form-home-type">
+                    <option value="apartment">Mieszkanie w bloku</option>
+                    <option value="house">Dom jednorodzinny</option>
+                    <option value="farm">Gospodarstwo / Tereny wiejskie</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="form-garden">Czy masz ogród?</label>
+                  <select class="form-input" id="form-garden">
+                    <option value="no">Nie</option>
+                    <option value="yes-small">Tak, mały ogródek</option>
+                    <option value="yes-large">Tak, duży ogród z ogrodzeniem</option>
+                  </select>
+                </div>
+                <div class="form-group form-col-full">
+                  <label for="form-experience">Opisz krótko swoje doświadczenie z psami</label>
+                  <textarea class="form-input" id="form-experience" rows="4" placeholder="Opisz czy posiadałeś już psy, jaki styl życia prowadzisz oraz jak planujesz spędzać czas z psem..." required></textarea>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Krok 3: Wybór Pupila i Podsumowanie -->
+            <div class="form-step" id="step-3">
+              <h3 class="headline-lg" style="font-size: 20px; font-weight: 600;">Krok 3: Wybierz pupila i prześlij aplikację</h3>
+              <div class="form-grid">
+                <div class="form-group form-col-full">
+                  <label for="form-dog-select">Którego psa chcesz zaadoptować?</label>
+                  <select class="form-input" id="form-dog-select">
+                    <option value="stitch">Stitch (Mops/Buldog Mix)</option>
+                    <option value="bella">Bella (Cavalier King Charles)</option>
+                    <option value="rocky">Rocky (Mieszaniec Owczarka)</option>
+                    <option value="luna">Luna (Samoyed Mix)</option>
+                  </select>
+                </div>
+                <div class="form-group form-col-full" style="flex-direction: row; gap: 10px; align-items: flex-start; margin-top: 10px;">
+                  <input type="checkbox" id="form-agreement" style="width: 20px; height: 20px; cursor: pointer;" required>
+                  <label for="form-agreement" style="font-size: 13px; color: var(--color-on-surface-variant); cursor: pointer; font-weight: 500;">
+                    Zgadzam się na przetwarzanie moich danych osobowych w celu przeprowadzenia procedury przedadopcyjnej oraz kontaktu telefonicznego i mailowego.
+                  </label>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Ekran sukcesu z animacją z DESIGN.md -->
+            <div class="form-step" id="step-success">
+              <div class="success-container">
+                <div class="success-icon-box">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                </div>
+                <h3 class="headline-lg" style="font-size: 26px; margin-bottom: 8px;">Dziękujemy za przesłanie aplikacji!</h3>
+                <p class="body-lg">Twój wniosek został zarejestrowany. Nasz koordynator adopcji skontaktuje się z Tobą telefonicznie w ciągu najbliższych 48 godzin, aby omówić szczegóły i umówić spotkanie zapoznawcze.</p>
+                <button type="button" class="btn btn-secondary btn-sm" id="form-reset-btn" style="margin-top: 16px;">Wypełnij formularz ponownie</button>
+              </div>
+            </div>
+            
+            <!-- Nawigacja przycisków w formularzu -->
+            <div class="form-navigation" id="form-navigation-wrapper">
+              <button type="button" class="btn btn-secondary" id="form-prev-btn">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: var(--color-primary); transform: rotate(180deg);"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                Wstecz
+              </button>
+              <button type="button" class="btn btn-primary" id="form-next-btn">
+                Dalej
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: var(--color-on-secondary);"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </button>
+              <button type="button" class="btn btn-primary" id="form-submit-btn" style="display: none;">
+                Prześlij aplikację
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: var(--color-on-secondary);"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </button>
+            </div>
+            
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inspiracyjny Baner Sukcesu z DESIGN.md (20% Opacity BG) -->
+    <section class="banner-section" id="sukces-banner">
+      <img class="banner-bg-img" src="./success_bg.png" alt="Adoptowany pies bawi się szczęśliwie z rodziną w parku">
+      <div class="container banner-content">
+        <blockquote class="banner-quote">
+          „Dzięki Canine Compassion nasza rodzina zyskała najwspanialszego członka – Stitcha. Cały proces adopcji był pełen ciepła, zrozumienia i merytorycznego wsparcia. Dziś nie wyobrażamy sobie życia bez jego wiecznie merdającego ogona!”
+        </blockquote>
+        <cite class="banner-author">Kamil i Anna z Gdańska, opiekunowie Stitcha</cite>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale Szczegółów Psów -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-dog-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <img class="modal-img" id="modal-img" src="./stitch_hero.png" alt="Zdjęcie psa">
+        <button class="modal-close-btn" id="modal-close-btn" aria-label="Zamknij szczegóły">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-title-row">
+          <h3 class="headline-lg modal-dog-title" id="modal-dog-title">Nazwa psa</h3>
+          <span class="modal-dog-breed" id="modal-dog-breed">Mops / Buldog Francuski Mix</span>
+        </div>
+        
+        <!-- Siatka metadanych -->
+        <div class="modal-meta-grid">
+          <div class="modal-meta-item">
+            <span class="modal-meta-label">Wiek</span>
+            <span class="modal-meta-val" id="meta-age">2 lata</span>
+          </div>
+          <div class="modal-meta-item">
+            <span class="modal-meta-label">Płeć</span>
+            <span class="modal-meta-val" id="meta-sex">Samiec</span>
+          </div>
+          <div class="modal-meta-item">
+            <span class="modal-meta-label">Waga</span>
+            <span class="modal-meta-val" id="meta-size">Średni (12 kg)</span>
+          </div>
+        </div>
+        
+        <p class="body-md modal-description" id="modal-description">Opis psa...</p>
+        
+        <h4 class="label-sm" style="color: var(--color-primary); margin-bottom: 8px;">Cechy charakterystyczne:</h4>
+        <div class="dog-card-chips" id="modal-chips-container" style="margin-bottom: 32px;">
+          <!-- Cechy w postaci chipsów zostaną wstawione przez JS -->
+        </div>
+        
+        <button class="btn btn-primary" id="modal-adopt-btn" style="width: 100%;">Rozpocznij proces adopcji tego psa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stopka Strony -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h4>Canine Compassion</h4>
+        <p>Pomagamy znajdować drogę do trwałej przyjaźni między ludźmi a porzuconymi czworonogami, wspierając proces odpowiedzialnej adopcji.</p>
+        <p style="font-weight: 600; margin-bottom: 6px;">Adres schroniska:</p>
+        <p style="margin-bottom: 12px;">ul. Przytulna 15, 80-000 Gdańsk</p>
+        <p style="font-weight: 600; margin-bottom: 6px;">Telefon kontaktowy:</p>
+        <p>+48 58 123 45 67</p>
+      </div>
+      
+      <div class="footer-links-col">
+        <h5>Nawigacja</h5>
+        <ul class="footer-links-list">
+          <li><a href="#" id="foot-link-start">Strona główna</a></li>
+          <li><a href="#poradnik" id="foot-link-guide">Poradnik adopcyjny</a></li>
+          <li><a href="#galeria" id="foot-link-dogs">Nasze psy do adopcji</a></li>
+          <li><a href="#adoptuj" id="foot-link-form">Formularz aplikacyjny</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-links-col">
+        <h5>Wsparcie</h5>
+        <ul class="footer-links-list">
+          <li><a href="#" id="foot-link-donate">Wirtualna adopcja</a></li>
+          <li><a href="#" id="foot-link-volunteer">Wolontariat</a></li>
+          <li><a href="#" id="foot-link-faq">Najczęstsze pytania (FAQ)</a></li>
+          <li><a href="#" id="foot-link-privacy">Polityka prywatności</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-newsletter">
+        <h5>Bądź na bieżąco</h5>
+        <p>Zapisz się do newslettera, aby otrzymywać informacje o nowych podopiecznych i poradach behawioralnych.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Dziękujemy za zapis do newslettera!'); this.reset();">
+          <input class="newsletter-input" type="email" placeholder="Twój adres e-mail" aria-label="E-mail do newslettera" required>
+          <button class="btn-newsletter-submit" type="submit" aria-label="Wyślij formularz zapisu">
+            <svg viewBox="0 0 24 24">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>© 2026 Canine Compassion. Wszelkie prawa zastrzeżone.</p>
+      <div class="footer-socials">
+        <!-- Facebook -->
+        <a class="social-icon" href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24">
+            <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+          </svg>
+        </a>
+        <!-- Instagram -->
+        <a class="social-icon" href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+        </a>
+        <!-- YouTube -->
+        <a class="social-icon" href="#" aria-label="YouTube">
+          <svg viewBox="0 0 24 24">
+            <path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.507a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.871.507 9.388.507 9.388.507s7.517 0 9.388-.507a3.003 3.003 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Plik skryptów JavaScript -->
+  <script src="./app.js"></script>
+</body>
+</html>
